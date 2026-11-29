@@ -31,12 +31,12 @@ Die Fragen und Hypothesen sind vorbereitet. Eigene Beobachtungen und Antworten e
 
 | ID | Meine Frage | Startannahme oder nächster Versuch | Meine Antwort / Nachweis |
 | --- | --- | --- | --- |
-| F01 | Welche Azure-Rechte habe ich für Workspace, Storage, Rollen und State? | Subscription und Rollen prüfen. Den ersten Plan in einer eigenen Resource Group ausführen. | Offen |
+| F01 | Welche Azure-Rechte habe ich für Workspace, Storage, Rollen und State? | Subscription und Rollen prüfen. Den ersten Plan in einer eigenen Resource Group ausführen. | Ich habe Zugriff auf eine Azure Subscription und kann dort auch eine Resource Group erstellen in der ich dann alle Ressourcen erstellen kann. |
 | F02 | Was ändert Terraform bei `plan`, was bei `apply`, und wofür brauche ich State? | Plan vor und nach dem ersten Apply vergleichen. Separaten Blob-Backend-Bootstrap ausprobieren. | Offen |
 | F03 | Welche Ressourcen verwaltet der AzureRM-Provider und welche der Databricks-Provider? | Azure-Ressourcen und Workspace-Konfiguration getrennt planen. Unity-Catalog-Voraussetzungen prüfen. | Offen |
 | F04 | Wie bleibt ein erneuter Nachtlauf desselben Batches ohne Dubletten? | Eindeutige Batch-ID und fachlichen Schlüssel festlegen. Gleichen Batch zweimal ausführen und Zeilenzahl prüfen. | Offen |
-| F05 | Wie greift der Agent direkt auf Gold zu? | Dienstidentität, SQL Warehouse und parametrisierte Statement Execution API mit einer festen Projekt-ID testen. | Offen |
-| F06 | Wie weit reicht das Guthaben und was treibt die Kosten im Betrieb? | Laufzeit, Compute-Verbrauch und Speichermengen für einen Beispieldurchlauf erfassen und hochrechnen. | Offen |
+| F05 | Wie greift der Agent direkt auf Gold zu? | Dienstidentität, SQL Warehouse und parametrisierte Statement Execution API mit einer festen Projekt-ID testen. | Der Gini Agent wird entweder über eine API angesprochen oder es wird eine Microsoft Agent sein der über Microsoft Azure Functions nur begrenzte Zugriffe und Möglichkeiten hat und dann Antworten auf Basis seiner zur Verfügung stehenden Functions generiert. |
+| F06 | Wie weit reicht das Guthaben und was treibt die Kosten im Betrieb? | Laufzeit, Compute-Verbrauch und Speichermengen für einen Beispieldurchlauf erfassen und hochrechnen. | Offen, bisher habe ich nur die Vorgabe von 100€ Budget und ich werde jedesmal die Plattform nach ein paar Änderungen destroyen, sodass der Server nicht über Nacht läuft und die Kosten nicht unnötig nach oben getrieben werden. Deshalb werden ich mit Terraform arbeiten um über den Code den letzten Stand wieder herstellen zu können. |
 
 ### Vorlage für einen Lern- oder Fehlereintrag
 
