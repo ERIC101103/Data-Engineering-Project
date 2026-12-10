@@ -1,12 +1,8 @@
-# Nächtliche Datenpipeline
+# Datenpipeline
 
-Der erste Lakeflow Job läuft manuell. Nach den Prüfungen einen Nachtzeitplan mit expliziter Zeitzone dokumentieren und einen echten geplanten Lauf nachweisen.
+1. Shop-Snapshot und Filialdateien automatisiert übernehmen und die Originale samt getrennten Lademetadaten erhalten.
+2. Formate und Geldbeträge standardisieren, Referenzen validieren und Korrekturen anhand der fachlichen Schlüssel und Revisionen verarbeiten. Konflikte und ungültige Zeilen sichtbar melden.
+3. Zwei Datensätze mit dokumentiertem Schema, Fachbedeutung und Verbraucher bereitstellen. Auf diesen Datensätzen basiert das vereinbarte nutzbare Ergebnis.
+4. Den Ablauf mit einem Trigger ausführen und Wiederholung, neue und korrigierte Daten sowie einen absichtlich fehlerhaften Datensatz demonstrieren.
 
-| Jobschritt | Eingabe und Ausgabe | Prüfkriterium |
-| --- | --- | --- |
-| Landing | Synthetischer CSV-Batch → unveränderte Dateien mit Batch-ID in ADLS | Datei und Batch-ID sind nachvollziehbar |
-| Bronze | Landing → Delta mit Herkunft, Ladezeit und Batch-ID | Zeilenzahl entspricht der Quelle |
-| Silver | Bronze → typisierte, deduplizierte Daten und Quarantäne | Fehlerfall ist sichtbar, gültige Schlüssel sind eindeutig |
-| Gold | Silver → Projektstatus und später Faktentabelle und Dimensionen | Erwartete SQL-Abfrage liefert definiertes Ergebnis |
-
-Job-Schritte sequenziell verknüpfen. Wiederholungen mit derselben Batch-ID testen. SQL für Datenmodell, Transformation oder Abnahmeabfrage einplanen. Für die Demo genügen eine bekannte Projekt-ID, ein fehlerhafter Datensatz und eine wiederholte Batch-Verarbeitung.
+Im Zwischenreview zeigen wir den durchgängigen Weg für eine Quelle. Im Finale verarbeitet derselbe betriebliche Einstieg beide Quellen.

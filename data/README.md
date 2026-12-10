@@ -1,12 +1,5 @@
-# Testdaten
+# Quelldaten und Testfixtures
 
-Für den ersten Batch synthetische Projekt-, Kunden- und Komponentendaten festlegen. Danach Checkpoint-Ereignisse mit Zeitstempel und Status ergänzen.
+Die zugewiesenen Quellen sind ein Online-Shop in Azure SQL und Filiallieferungen über Azure Blob Storage. Die Quellverträge, Originaldateien, Rohdaten und Profiling-Auszüge bleiben im geschützten Projektbereich.
 
-| Vorschlag | Schlüsselfelder |
-| --- | --- |
-| `projects.csv` | project_id, customer_id, project_name |
-| `customers.csv` | customer_id, customer_name |
-| `components.csv` | component_id, project_id, component_name |
-| `checkpoints.csv` | checkpoint_id, project_id, event_time_utc, status |
-
-Für Projekt P-1001 zwei gültige Checkpoints erstellen und das erwartete Ergebnis für den jüngsten Zeitpunkt dokumentieren. Dazu eine Dublette und einen Checkpoint mit ungültigem Datum einbauen. Vor der Implementierung Datentypen, Pflichtfelder, Zeitzone und fachliche Schlüssel festhalten.
+Für öffentliche Tests erstellen wir eigene kleine Fixtures. Sie decken getrennte Beleg- und Positionsschlüssel, kanalbezogene Schlüssel, Kunden-Zuordnungen, Geldbeträge in unterschiedlichen Einheiten, Status, höhere und wiederholte Revisionen sowie widersprüchliche und ungültige Zeilen ab. Erwartete Werte werden unabhängig nachgerechnet und zusammen mit den Fixtures versioniert.

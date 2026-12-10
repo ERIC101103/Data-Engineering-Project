@@ -1,33 +1,15 @@
-# Azure-Guthaben und Fünfjahres-TCO
+# 12-Monats-TCO und Laborkosten
 
-## Demo mit 100 € Azure-Guthaben
+## Kundenszenario
 
-- Vor dem ersten kostenpflichtigen Lauf Währung, Guthaben, Subscription, Region und zugehörige Abrechnung prüfen.
-- Falls im Kurskonto verfügbar, Budgetwarnungen bei 50 %, 75 % und 90 % setzen. Azure-Budgetwarnungen informieren über Ausgaben. Ressourcen laufen weiter, bis sie pausiert, beendet oder entfernt werden.
-- Kurze Testläufe auf kleiner verfügbarer Compute-Größe durchführen. Warehouse-Auto-Stop, Job-Timeout und maximale Parallelität prüfen. Den Zeitplan erst für den Nachweis einschalten, danach pausieren.
-- Pro Lauf Datum, Größe des Batches, Laufzeit, Compute-Einheiten und Storage erfassen. Ist-Kosten aus Azure Cost Management mit Verzögerung nachtragen. Guthaben und tatsächliche Verbrauchskosten getrennt ausweisen.
+Vergleicht zwei bis drei tragfähige Varianten bei identischem Last- und Betriebsprofil. Die 12-Monats-TCO umfasst einmalige Implementierung, Cloud-Verbrauch, Lizenzen, Speicher, Datentransfer, Betrieb und Wartung. Weist Zahlungen und geschätzte Personalstunden getrennt aus. Rechnet für alle Varianten mit demselben ausgewiesenen Stundensatz. Pro Preis Region, Währung, Einheit, Preisdatum und Quelle dokumentieren. Zeigt, wie zehnfaches Datenvolumen die Empfehlung verändern würde.
 
-## Modell für 60 Monate
+## Laborkosten
 
-Die Eingabewerte sind Modellannahmen. Nach der Demo durch begründete Mengen und Messwerte ergänzen.
+Die Kursobergrenze von 100 € gilt gemeinsam für alle Teams. Den Kostenrahmen des eigenen Teams im Kick-off bestätigen lassen, bevor kostenpflichtig bereitgestellt wird. Ein lokaler Durchlauf ist zulässig. Verbrauch, Speicher zwischen Sitzungen, Wiederaufbauten, Demos und Rückbau separat kalkulieren.
 
-| Treiber | Klein | Mittel | Groß |
-| --- | ---: | ---: | ---: |
-| Eingangsvolumen pro Tag | 0,1 GB | 1 GB | 10 GB |
-| Aufbewahrung | 90 Tage | 180 Tage | 365 Tage |
-| Batchläufe pro Monat | 30 | 30 | 30 |
-| Agent-Abfragen pro Monat | 100 | 1.000 | 10.000 |
-| Job-Verbrauch je Lauf | offen | offen | offen |
-| Warehouse-Laufzeit und Verbrauch pro Monat | offen | offen | offen |
-| Speicher über Landing und Delta-Layer | offen | offen | offen |
-| Kosten je Monat und auf 60 Monate | offen | offen | offen |
-
-1. **Compute** = Job- und Warehouse-Verbrauch × jeweilige Einheitspreise. Separat abgerechnete VM-Kosten ergänzen. Bei Preisen mit enthaltenem Compute Doppelzählung vermeiden.
-2. **Storage** = durchschnittlich belegte GB je Schicht × GB-Monatspreis, plus Transaktionen und ggf. Netzwerktransfer. Kompression, Datenkopien und Quarantäne berücksichtigen.
-3. **Agent und Betrieb** = Modellaufrufe oder Tokens × Tarif, Monitoring und gegebenenfalls Betriebsstunden × Stundensatz.
-4. **TCO** = einmalige Einrichtungskosten + Summe der 60 Monatskosten. Bei gleichbleibender Last entspricht die Summe 60 × Monatskosten. Für Wachstum jahresweise rechnen.
-
-Zu jedem Preis Region, SKU, Einheit, Währung, Preisdatum und Quelle notieren. Für die Präsentation zusätzlich erläutern, wie sich längere Warehouse-Laufzeit oder höhere Datenaufbewahrung auswirken.
-
-- [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/)
-- [Azure Cost Management Budgets](https://learn.microsoft.com/en-us/azure/cost-management/tutorial-acm-create-budgets)
+| Zeitpunkt | Nachweis |
+| --- | --- |
+| Vor einer bezahlten Sitzung | Ist-Kosten, noch nicht gemeldete Kosten, geplante Nutzung und verbleibender Rahmen |
+| Nach einer bezahlten Sitzung | Rückbau der Projektressourcen und Kosten verbleibender freigegebener Ressourcen |
+| Nach der finalen Demo | Abschließender Rückbau und Kostenlog mit Zeitstempel |

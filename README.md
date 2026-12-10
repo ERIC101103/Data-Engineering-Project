@@ -1,28 +1,17 @@
-# Data Engineering Project · PMS Data Platform
+# Data Engineering Project · Consulting
 
-Studienprojekt zur reproduzierbaren Bereitstellung eines Azure-Databricks-Lakehouse für das Projektmonitoring. Eine nächtliche Pipeline verarbeitet synthetische Projekt-, Kunden- und Komponentendaten und stellt sie für SQL-Abfragen und einen Agenten bereit.
+Studienprojekt für eine Datenpipeline mit zwei Verkaufskanälen. Die Pipeline übernimmt einen Shop aus Azure SQL und CSV-Lieferungen aus Azure Blob Storage, bewahrt Rohdaten unverändert auf und stellt die abgestimmten Auswertungen für fachliche Anwender bereit.
 
-**Stand am 24.11.2026** · Projektplanung. Die Basisarchitektur ist laut Projektbriefing mit der Lehrkraft abgestimmt. Die Umsetzung und Messungen stehen aus.
+**Stand 10.12.2026** · Discovery und Vorbereitung des Kick-off. Geschäftsfragen, Plattform und Abnahme werden mit dem Kunden abgestimmt. Das Repository dokumentiert aktuell den Plan.
 
-## Einstieg für die Lehrkraft
-
-| Datei | Inhalt |
+| Einstieg | Inhalt |
 | --- | --- |
-| [PLAN.md](PLAN.md) | Fahrplan, Abnahmekriterien und mein Lerntagebuch |
-| [Architektur](docs/architektur.md) | Freigegebene Basis und der direkte Agent-Zugriff |
-| [Entscheidungen](docs/entscheidungen.md) | Plattformwahl, Alternativen und offene Fragen |
-| [Kostenmodell](docs/tco.md) | Azure-Guthaben, Messplan und Fünfjahres-TCO |
-| [Übergabe](docs/uebergabe.md) | Demo, Betriebsanleitung und Rückbau |
+| [Projektfahrplan](PLAN.md) | Drei Kundentermine, Vorabklärung, Aufgaben und Abnahme |
+| [Architektur](docs/architektur.md) | Datenfluss und Varianten für den Vorschlag |
+| [Entscheidungen](docs/entscheidungen.md) | Offene Fragen und Entscheidungskriterien |
+| [Kostenmodell](docs/tco.md) | 12-Monats-TCO und Laborkosten |
+| [Übergabe](docs/uebergabe.md) | Nachweise für Demo, Wiederaufbau und Rückbau |
 
-Die Arbeitspakete stehen in den [GitHub Issues](https://github.com/ERIC101103/Data-Engineering-Project/issues). Die [Projekt-Roadmap](https://github.com/users/ERIC101103/projects/1/views/1) ist der vorgesehene Ort für die zeitliche Planung.
+Die Arbeitspakete liegen in den [Issues](https://github.com/ERIC101103/Data-Engineering-Project/issues). Die [Projekt-Roadmap](https://github.com/users/ERIC101103/projects/1/views/1) dient der zeitlichen Planung.
 
-## Umsetzung
-
-| Ordner | Geplanter Inhalt |
-| --- | --- |
-| [infra/terraform/](infra/terraform/README.md) | Terraform für Azure und Azure Databricks, einschließlich State-Bootstrap |
-| [pipelines/](pipelines/README.md) | Geplanter Lakeflow Job und Transformationen in SQL oder PySpark |
-| [data/](data/README.md) | Synthetische Testdaten und Datenverträge |
-| [agents/](agents/README.md) | Agent-Werkzeug zur Abfrage der Gold-Tabelle |
-
-Das Repository ist zur öffentlichen Einsicht vorgesehen. Beispiele und Demoausgaben verwenden synthetische Daten. Zugangsdaten, interne Systemdetails und Terraform-State bleiben in geschützten Umgebungen.
+Das Repository ist öffentlich. Code und eigenständig erstellte Testfixtures können hier abgelegt werden. Kursdaten, Kursendpunkte, Zugangsdaten, kundenspezifische Auszüge, Snapshots, Laufzeitprotokolle mit vertraulichen Inhalten und Terraform-State bleiben in den vorgesehenen geschützten Umgebungen.
