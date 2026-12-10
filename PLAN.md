@@ -23,4 +23,4 @@ Je Frage ID, Frage, verantwortliche Person, Frist, Antwort oder Entscheidung, Be
 
 ## Lerntagebuch
 
-Die frühere [PMS-Planung mit Lerntagebuch](https://github.com/ERIC101103/Data-Engineering-Project/blob/be280e7ae7927051f846c3fc5c83aea49cca6b51/PLAN.md) dokumentiert den bisherigen Stand. Für neue Einträge Datum, Versuch, Ergebnis, Entscheidung und bereinigten Nachweis festhalten.
+Für neue Einträge Datum, Versuch, Ergebnis, Entscheidung und bereinigten Nachweis festhalten.
