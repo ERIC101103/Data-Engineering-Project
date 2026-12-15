@@ -1,0 +1,717 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 0.8,
+    "show": 495,
+    "database": 2,
+    "databaseName": "",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "table-customer",
+      "table-customer_source_map",
+      "table-dataset_info",
+      "table-employee",
+      "table-product",
+      "table-store",
+      "table-sale",
+      "table-sale_line"
+    ],
+    "relationshipIds": [
+      "rel-FK__customer___custo__6383C8BA",
+      "rel-FK__employee__boss_i__66603565",
+      "rel-FK__sale__customer_i__6E01572D",
+      "rel-FK__sale__employee_i__6EF57B66",
+      "rel-FK__sale__store_id__6FE99F9F",
+      "rel-FK__sale_line__sale___72C60C4A",
+      "rel-FK__sale_line__produ__73BA3083"
+    ],
+    "indexIds": [
+      "idx-PK__customer__CD65CB85FFE54384",
+      "idx-PK__customer__245E9E2DC2DA5D51",
+      "idx-PK__dataset___6998BBA45BD6BB87",
+      "idx-PK__employee__C52E0BA84D9686A9",
+      "idx-PK__product__47027DF5BCA7768A",
+      "idx-UQ__product__DDDF4BE79E62827A",
+      "idx-PK__store__A2F2A30C5DA2E54E",
+      "idx-PK__sale__E1EB00B25D858A33",
+      "idx-PK__sale_lin__F5AE5F62575FCCB0"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "table-customer": {
+        "id": "table-customer",
+        "name": "shop.customer",
+        "columnIds": [
+          "table-customer-customer_id",
+          "table-customer-name",
+          "table-customer-email",
+          "table-customer-country_code"
+        ],
+        "ui": {
+          "x": 40,
+          "y": 45
+        }
+      },
+      "table-customer_source_map": {
+        "id": "table-customer_source_map",
+        "name": "shop.customer_source_map",
+        "columnIds": [
+          "table-customer_source_map-branch_customer_ref",
+          "table-customer_source_map-customer_id"
+        ],
+        "ui": {
+          "x": 420,
+          "y": 45
+        }
+      },
+      "table-dataset_info": {
+        "id": "table-dataset_info",
+        "name": "shop.dataset_info",
+        "columnIds": [
+          "table-dataset_info-dataset_version",
+          "table-dataset_info-extract_at",
+          "table-dataset_info-currency"
+        ],
+        "ui": {
+          "x": 1110,
+          "y": 460
+        }
+      },
+      "table-employee": {
+        "id": "table-employee",
+        "name": "shop.employee",
+        "columnIds": [
+          "table-employee-employee_id",
+          "table-employee-name",
+          "table-employee-boss_id"
+        ],
+        "ui": {
+          "x": 40,
+          "y": 290
+        }
+      },
+      "table-product": {
+        "id": "table-product",
+        "name": "shop.product",
+        "columnIds": [
+          "table-product-product_id",
+          "table-product-sku",
+          "table-product-name",
+          "table-product-category",
+          "table-product-list_price_cents"
+        ],
+        "ui": {
+          "x": 1110,
+          "y": 45
+        }
+      },
+      "table-store": {
+        "id": "table-store",
+        "name": "shop.store",
+        "columnIds": [
+          "table-store-store_id",
+          "table-store-name",
+          "table-store-country_code",
+          "table-store-region"
+        ],
+        "ui": {
+          "x": 40,
+          "y": 515
+        }
+      },
+      "table-sale": {
+        "id": "table-sale",
+        "name": "shop.sale",
+        "columnIds": [
+          "table-sale-sale_id",
+          "table-sale-order_ts",
+          "table-sale-customer_id",
+          "table-sale-employee_id",
+          "table-sale-store_id",
+          "table-sale-status",
+          "table-sale-updated_at"
+        ],
+        "ui": {
+          "x": 420,
+          "y": 300
+        }
+      },
+      "table-sale_line": {
+        "id": "table-sale_line",
+        "name": "shop.sale_line",
+        "columnIds": [
+          "table-sale_line-line_id",
+          "table-sale_line-sale_id",
+          "table-sale_line-product_id",
+          "table-sale_line-quantity",
+          "table-sale_line-unit_price_cents",
+          "table-sale_line-discount_pct",
+          "table-sale_line-net_amount_cents"
+        ],
+        "ui": {
+          "x": 780,
+          "y": 300
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "table-customer-customer_id": {
+        "id": "table-customer-customer_id",
+        "tableId": "table-customer",
+        "name": "customer_id",
+        "dataType": "INT",
+        "options": 10
+      },
+      "table-customer-name": {
+        "id": "table-customer-name",
+        "tableId": "table-customer",
+        "name": "name",
+        "dataType": "NVARCHAR(160)",
+        "options": 8
+      },
+      "table-customer-email": {
+        "id": "table-customer-email",
+        "tableId": "table-customer",
+        "name": "email",
+        "dataType": "NVARCHAR(254)",
+        "options": 8
+      },
+      "table-customer-country_code": {
+        "id": "table-customer-country_code",
+        "tableId": "table-customer",
+        "name": "country_code",
+        "dataType": "NVARCHAR(2)",
+        "options": 8
+      },
+      "table-customer_source_map-branch_customer_ref": {
+        "id": "table-customer_source_map-branch_customer_ref",
+        "tableId": "table-customer_source_map",
+        "name": "branch_customer_ref",
+        "dataType": "NVARCHAR(32)",
+        "options": 10
+      },
+      "table-customer_source_map-customer_id": {
+        "id": "table-customer_source_map-customer_id",
+        "tableId": "table-customer_source_map",
+        "name": "customer_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-dataset_info-dataset_version": {
+        "id": "table-dataset_info-dataset_version",
+        "tableId": "table-dataset_info",
+        "name": "dataset_version",
+        "dataType": "NVARCHAR(64)",
+        "options": 10
+      },
+      "table-dataset_info-extract_at": {
+        "id": "table-dataset_info-extract_at",
+        "tableId": "table-dataset_info",
+        "name": "extract_at",
+        "dataType": "DATETIMEOFFSET(0)",
+        "options": 8
+      },
+      "table-dataset_info-currency": {
+        "id": "table-dataset_info-currency",
+        "tableId": "table-dataset_info",
+        "name": "currency",
+        "dataType": "NVARCHAR(3)",
+        "options": 8
+      },
+      "table-employee-employee_id": {
+        "id": "table-employee-employee_id",
+        "tableId": "table-employee",
+        "name": "employee_id",
+        "dataType": "INT",
+        "options": 10
+      },
+      "table-employee-name": {
+        "id": "table-employee-name",
+        "tableId": "table-employee",
+        "name": "name",
+        "dataType": "NVARCHAR(160)",
+        "options": 8
+      },
+      "table-employee-boss_id": {
+        "id": "table-employee-boss_id",
+        "tableId": "table-employee",
+        "name": "boss_id",
+        "dataType": "INT",
+        "options": 0
+      },
+      "table-product-product_id": {
+        "id": "table-product-product_id",
+        "tableId": "table-product",
+        "name": "product_id",
+        "dataType": "INT",
+        "options": 10
+      },
+      "table-product-sku": {
+        "id": "table-product-sku",
+        "tableId": "table-product",
+        "name": "sku",
+        "dataType": "NVARCHAR(32)",
+        "options": 12
+      },
+      "table-product-name": {
+        "id": "table-product-name",
+        "tableId": "table-product",
+        "name": "name",
+        "dataType": "NVARCHAR(160)",
+        "options": 8
+      },
+      "table-product-category": {
+        "id": "table-product-category",
+        "tableId": "table-product",
+        "name": "category",
+        "dataType": "NVARCHAR(100)",
+        "options": 8
+      },
+      "table-product-list_price_cents": {
+        "id": "table-product-list_price_cents",
+        "tableId": "table-product",
+        "name": "list_price_cents",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-store-store_id": {
+        "id": "table-store-store_id",
+        "tableId": "table-store",
+        "name": "store_id",
+        "dataType": "INT",
+        "options": 10
+      },
+      "table-store-name": {
+        "id": "table-store-name",
+        "tableId": "table-store",
+        "name": "name",
+        "dataType": "NVARCHAR(160)",
+        "options": 8
+      },
+      "table-store-country_code": {
+        "id": "table-store-country_code",
+        "tableId": "table-store",
+        "name": "country_code",
+        "dataType": "NVARCHAR(2)",
+        "options": 8
+      },
+      "table-store-region": {
+        "id": "table-store-region",
+        "tableId": "table-store",
+        "name": "region",
+        "dataType": "NVARCHAR(100)",
+        "options": 8
+      },
+      "table-sale-sale_id": {
+        "id": "table-sale-sale_id",
+        "tableId": "table-sale",
+        "name": "sale_id",
+        "dataType": "NVARCHAR(64)",
+        "options": 10
+      },
+      "table-sale-order_ts": {
+        "id": "table-sale-order_ts",
+        "tableId": "table-sale",
+        "name": "order_ts",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "table-sale-customer_id": {
+        "id": "table-sale-customer_id",
+        "tableId": "table-sale",
+        "name": "customer_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-sale-employee_id": {
+        "id": "table-sale-employee_id",
+        "tableId": "table-sale",
+        "name": "employee_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-sale-store_id": {
+        "id": "table-sale-store_id",
+        "tableId": "table-sale",
+        "name": "store_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-sale-status": {
+        "id": "table-sale-status",
+        "tableId": "table-sale",
+        "name": "status",
+        "dataType": "NVARCHAR(40)",
+        "options": 8
+      },
+      "table-sale-updated_at": {
+        "id": "table-sale-updated_at",
+        "tableId": "table-sale",
+        "name": "updated_at",
+        "dataType": "DATETIMEOFFSET(0)",
+        "options": 8
+      },
+      "table-sale_line-line_id": {
+        "id": "table-sale_line-line_id",
+        "tableId": "table-sale_line",
+        "name": "line_id",
+        "dataType": "NVARCHAR(64)",
+        "options": 10
+      },
+      "table-sale_line-sale_id": {
+        "id": "table-sale_line-sale_id",
+        "tableId": "table-sale_line",
+        "name": "sale_id",
+        "dataType": "NVARCHAR(64)",
+        "options": 8
+      },
+      "table-sale_line-product_id": {
+        "id": "table-sale_line-product_id",
+        "tableId": "table-sale_line",
+        "name": "product_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-sale_line-quantity": {
+        "id": "table-sale_line-quantity",
+        "tableId": "table-sale_line",
+        "name": "quantity",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-sale_line-unit_price_cents": {
+        "id": "table-sale_line-unit_price_cents",
+        "tableId": "table-sale_line",
+        "name": "unit_price_cents",
+        "dataType": "INT",
+        "options": 8
+      },
+      "table-sale_line-discount_pct": {
+        "id": "table-sale_line-discount_pct",
+        "tableId": "table-sale_line",
+        "name": "discount_pct",
+        "dataType": "SMALLINT",
+        "options": 8
+      },
+      "table-sale_line-net_amount_cents": {
+        "id": "table-sale_line-net_amount_cents",
+        "tableId": "table-sale_line",
+        "name": "net_amount_cents",
+        "dataType": "BIGINT",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "rel-FK__customer___custo__6383C8BA": {
+        "id": "rel-FK__customer___custo__6383C8BA",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-customer",
+          "columnIds": [
+            "table-customer-customer_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-customer_source_map",
+          "columnIds": [
+            "table-customer_source_map-customer_id"
+          ]
+        }
+      },
+      "rel-FK__employee__boss_i__66603565": {
+        "id": "rel-FK__employee__boss_i__66603565",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 1,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-employee",
+          "columnIds": [
+            "table-employee-employee_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-employee",
+          "columnIds": [
+            "table-employee-boss_id"
+          ]
+        }
+      },
+      "rel-FK__sale__customer_i__6E01572D": {
+        "id": "rel-FK__sale__customer_i__6E01572D",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-customer",
+          "columnIds": [
+            "table-customer-customer_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-sale",
+          "columnIds": [
+            "table-sale-customer_id"
+          ]
+        }
+      },
+      "rel-FK__sale__employee_i__6EF57B66": {
+        "id": "rel-FK__sale__employee_i__6EF57B66",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-employee",
+          "columnIds": [
+            "table-employee-employee_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-sale",
+          "columnIds": [
+            "table-sale-employee_id"
+          ]
+        }
+      },
+      "rel-FK__sale__store_id__6FE99F9F": {
+        "id": "rel-FK__sale__store_id__6FE99F9F",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-store",
+          "columnIds": [
+            "table-store-store_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-sale",
+          "columnIds": [
+            "table-sale-store_id"
+          ]
+        }
+      },
+      "rel-FK__sale_line__sale___72C60C4A": {
+        "id": "rel-FK__sale_line__sale___72C60C4A",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-sale",
+          "columnIds": [
+            "table-sale-sale_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-sale_line",
+          "columnIds": [
+            "table-sale_line-sale_id"
+          ]
+        }
+      },
+      "rel-FK__sale_line__produ__73BA3083": {
+        "id": "rel-FK__sale_line__produ__73BA3083",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "table-product",
+          "columnIds": [
+            "table-product-product_id"
+          ]
+        },
+        "end": {
+          "tableId": "table-sale_line",
+          "columnIds": [
+            "table-sale_line-product_id"
+          ]
+        }
+      }
+    },
+    "indexEntities": {
+      "idx-PK__customer__CD65CB85FFE54384": {
+        "id": "idx-PK__customer__CD65CB85FFE54384",
+        "tableId": "table-customer",
+        "name": "PK__customer__CD65CB85FFE54384",
+        "indexColumnIds": [
+          "idx-PK__customer__CD65CB85FFE54384-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__customer__245E9E2DC2DA5D51": {
+        "id": "idx-PK__customer__245E9E2DC2DA5D51",
+        "tableId": "table-customer_source_map",
+        "name": "PK__customer__245E9E2DC2DA5D51",
+        "indexColumnIds": [
+          "idx-PK__customer__245E9E2DC2DA5D51-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__dataset___6998BBA45BD6BB87": {
+        "id": "idx-PK__dataset___6998BBA45BD6BB87",
+        "tableId": "table-dataset_info",
+        "name": "PK__dataset___6998BBA45BD6BB87",
+        "indexColumnIds": [
+          "idx-PK__dataset___6998BBA45BD6BB87-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__employee__C52E0BA84D9686A9": {
+        "id": "idx-PK__employee__C52E0BA84D9686A9",
+        "tableId": "table-employee",
+        "name": "PK__employee__C52E0BA84D9686A9",
+        "indexColumnIds": [
+          "idx-PK__employee__C52E0BA84D9686A9-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__product__47027DF5BCA7768A": {
+        "id": "idx-PK__product__47027DF5BCA7768A",
+        "tableId": "table-product",
+        "name": "PK__product__47027DF5BCA7768A",
+        "indexColumnIds": [
+          "idx-PK__product__47027DF5BCA7768A-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-UQ__product__DDDF4BE79E62827A": {
+        "id": "idx-UQ__product__DDDF4BE79E62827A",
+        "tableId": "table-product",
+        "name": "UQ__product__DDDF4BE79E62827A",
+        "indexColumnIds": [
+          "idx-UQ__product__DDDF4BE79E62827A-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__store__A2F2A30C5DA2E54E": {
+        "id": "idx-PK__store__A2F2A30C5DA2E54E",
+        "tableId": "table-store",
+        "name": "PK__store__A2F2A30C5DA2E54E",
+        "indexColumnIds": [
+          "idx-PK__store__A2F2A30C5DA2E54E-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__sale__E1EB00B25D858A33": {
+        "id": "idx-PK__sale__E1EB00B25D858A33",
+        "tableId": "table-sale",
+        "name": "PK__sale__E1EB00B25D858A33",
+        "indexColumnIds": [
+          "idx-PK__sale__E1EB00B25D858A33-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      },
+      "idx-PK__sale_lin__F5AE5F62575FCCB0": {
+        "id": "idx-PK__sale_lin__F5AE5F62575FCCB0",
+        "tableId": "table-sale_line",
+        "name": "PK__sale_lin__F5AE5F62575FCCB0",
+        "indexColumnIds": [
+          "idx-PK__sale_lin__F5AE5F62575FCCB0-1"
+        ],
+        "seqIndexColumnIds": [],
+        "unique": true
+      }
+    },
+    "indexColumnEntities": {
+      "idx-PK__customer__CD65CB85FFE54384-1": {
+        "id": "idx-PK__customer__CD65CB85FFE54384-1",
+        "indexId": "idx-PK__customer__CD65CB85FFE54384",
+        "columnId": "table-customer-customer_id",
+        "orderType": 1
+      },
+      "idx-PK__customer__245E9E2DC2DA5D51-1": {
+        "id": "idx-PK__customer__245E9E2DC2DA5D51-1",
+        "indexId": "idx-PK__customer__245E9E2DC2DA5D51",
+        "columnId": "table-customer_source_map-branch_customer_ref",
+        "orderType": 1
+      },
+      "idx-PK__dataset___6998BBA45BD6BB87-1": {
+        "id": "idx-PK__dataset___6998BBA45BD6BB87-1",
+        "indexId": "idx-PK__dataset___6998BBA45BD6BB87",
+        "columnId": "table-dataset_info-dataset_version",
+        "orderType": 1
+      },
+      "idx-PK__employee__C52E0BA84D9686A9-1": {
+        "id": "idx-PK__employee__C52E0BA84D9686A9-1",
+        "indexId": "idx-PK__employee__C52E0BA84D9686A9",
+        "columnId": "table-employee-employee_id",
+        "orderType": 1
+      },
+      "idx-PK__product__47027DF5BCA7768A-1": {
+        "id": "idx-PK__product__47027DF5BCA7768A-1",
+        "indexId": "idx-PK__product__47027DF5BCA7768A",
+        "columnId": "table-product-product_id",
+        "orderType": 1
+      },
+      "idx-UQ__product__DDDF4BE79E62827A-1": {
+        "id": "idx-UQ__product__DDDF4BE79E62827A-1",
+        "indexId": "idx-UQ__product__DDDF4BE79E62827A",
+        "columnId": "table-product-sku",
+        "orderType": 1
+      },
+      "idx-PK__store__A2F2A30C5DA2E54E-1": {
+        "id": "idx-PK__store__A2F2A30C5DA2E54E-1",
+        "indexId": "idx-PK__store__A2F2A30C5DA2E54E",
+        "columnId": "table-store-store_id",
+        "orderType": 1
+      },
+      "idx-PK__sale__E1EB00B25D858A33-1": {
+        "id": "idx-PK__sale__E1EB00B25D858A33-1",
+        "indexId": "idx-PK__sale__E1EB00B25D858A33",
+        "columnId": "table-sale-sale_id",
+        "orderType": 1
+      },
+      "idx-PK__sale_lin__F5AE5F62575FCCB0-1": {
+        "id": "idx-PK__sale_lin__F5AE5F62575FCCB0-1",
+        "indexId": "idx-PK__sale_lin__F5AE5F62575FCCB0",
+        "columnId": "table-sale_line-line_id",
+        "orderType": 1
+      }
+    }
+  }
+}
