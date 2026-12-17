@@ -26,3 +26,4 @@ Je Frage ID, Frage, verantwortliche Person, Frist, Antwort oder Entscheidung, Be
 Für neue Einträge Datum, Versuch, Ergebnis, Entscheidung und bereinigten Nachweis festhalten.
 
 - [15.12.2026 · Erste Sichtung der Azure-SQL-Quelle](docs/arbeitslog/2026-12-15.md)
+- [17.12.2026 · Shop-Konsistenz und Filialprofil](docs/arbeitslog/2026-12-17.md)
