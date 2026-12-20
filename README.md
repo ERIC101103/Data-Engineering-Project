@@ -25,7 +25,7 @@ Studienprojekt zur Konzeption und Umsetzung einer reproduzierbaren End-to-End-Da
 | --- | --- | --- |
 | `15.12.2026` | [Arbeitstag 1](docs/arbeitslog/2026-12-15.md) · [DDL-Schema](docs/quellen/bergland_schema.sql) · [ERD](docs/quellen/bergland.erd.json) | Quellzugriffe, Schema-Inventar (8 Tabellen, 7 FKs) und erste Statusverteilung im Shop |
 | `17.12.2026` | [Shop-Konsistenz & Filialprofil](docs/arbeitslog/2026-12-17.md) · [filialdaten_analyse.py](docs/arbeitslog/filialdaten_analyse.py) | Kopf-/Positionsbeziehungen, Nachrechnung aller Nettobeträge (Cent vs. Euro) und DuckDB-Profil |
-| `20.12.2026` | [Quellenübergreifender Abgleich](docs/arbeitslog/2026-12-20.md) · [shop_konsistenz.sql](docs/arbeitslog/shop_konsistenz.sql) · [cross_source_check.py](docs/arbeitslog/cross_source_check.py) | Binäre Whitespace-/Wertebereichsprüfungen, `ROUND_HALF_UP`-Verifikation und Anti-Joins aller Filialreferenzen gegen Shop-Stammdaten (`0` Fehlreferenzen) |
+| `20.12.2026` | [Quellenübergreifender Abgleich](docs/arbeitslog/2026-12-20.md) · [shop_konsistenz.sql](docs/arbeitslog/shop_konsistenz.sql) · [Modulare SQL-Prüfungen](docs/quellen/bergland_sql/README.md) · [cross_source_check.py](docs/arbeitslog/cross_source_check.py) | Binäre Whitespace-/Wertebereichsprüfungen, `ROUND_HALF_UP`-Verifikation und Anti-Joins aller Filialreferenzen gegen Shop-Stammdaten (`0` Fehlreferenzen) |
 
 ---
 
