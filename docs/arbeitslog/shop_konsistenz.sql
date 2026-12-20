@@ -305,3 +305,116 @@ FROM shop.dataset_info;
         OR (vergleichswert IS NULL AND berechneter_wert IS NOT NULL)
         OR (vergleichswert IS NOT NULL AND berechneter_wert IS NULL)
         ORDER BY line_id;
+
+
+-- Vertiefte Konsistenz- und Grenzprüfungen (19./20.12.2026)
+
+    -- 1) KARDINALITÄT CUSTOMER_SOURCE_MAP: 1:1-Zuordnung prüfen (1.000 Zeilen / 1.000 Kunden)
+        SELECT
+            COUNT(*) AS mapping_rows,
+            COUNT(DISTINCT branch_customer_ref) AS distinct_branch_refs,
+            COUNT(DISTINCT customer_id) AS mapped_customers
+        FROM shop.customer_source_map;
+        -- Optionaler Einzelcheck:
+        -- SELECT * FROM shop.customer_source_map WHERE branch_customer_ref = '<branch_customer_ref>';
+
+    -- 2) STATUS-WHITESPACE & CASING: Binärer Vergleich per CTE (vermeidet T-SQL-Fehler 8120 bei GROUP BY + COLLATE)
+    -- Ergebnis: '[cancelled]' (len 9/9): 300 | '[PAID ]' (len 4/5): 518 | '[paid]' (len 4/4): 5.182
+        ;WITH status_bin AS (
+            SELECT status COLLATE Latin1_General_BIN AS status_exakt
+            FROM shop.sale
+        )
+        SELECT
+            CONCAT('[', status_exakt, ']') AS status_sichtbar,
+            LEN(status_exakt) AS zeichen_ohne_trailing_space,
+            DATALENGTH(status_exakt) / 2 AS zeichen_inkl_trailing_space,
+            COUNT(*) AS anzahl
+        FROM status_bin
+        GROUP BY status_exakt
+        ORDER BY status_sichtbar;
+
+    -- 3) VOLLSTÄNDIGE UPDATED_AT-VERTEILUNG (deckt auch Einzel-Ausreißer mit COUNT = 1 ab)
+    -- Ergebnis: Alle 6.000 Bestellungen tragen denselben Extraktions-/Änderungszeitstempel (UTC)
+        SELECT
+            updated_at,
+            COUNT(*) AS anzahl
+        FROM shop.sale
+        GROUP BY updated_at
+        ORDER BY updated_at;
+
+    -- 4) ZEITRAUM & PLAUSIBILITÄT: Lokale Bestellzeit (order_ts) vs. technische Änderungszeit (updated_at)
+    -- Ergebnis: 2026-01-01 bis 2026-06-30, 0 unplausible Bestellungen nach updated_at
+        SELECT
+            MIN(order_ts) AS min_order_ts,
+            MAX(order_ts) AS max_order_ts,
+            SUM(CASE WHEN order_ts > CAST(updated_at AS DATETIME2(0)) THEN 1 ELSE 0 END) AS order_nach_update
+        FROM shop.sale;
+
+    -- 5) SALE_LINE UMFANG & WERTEBEREICHE
+    -- Ergebnis: 12.000 eindeutige Positionen, 0 Verletzungen bei Menge, Preis, Rabatt (0-30 %) und Nettobetrag
+        SELECT
+            COUNT(*) AS zeilen_gesamt,
+            COUNT(DISTINCT line_id) AS eindeutige_line_ids,
+            SUM(CASE WHEN quantity <= 0 THEN 1 ELSE 0 END) AS bad_qty,
+            SUM(CASE WHEN unit_price_cents < 0 THEN 1 ELSE 0 END) AS bad_price,
+            SUM(CASE WHEN discount_pct < 0 OR discount_pct > 30 THEN 1 ELSE 0 END) AS bad_discount,
+            SUM(CASE WHEN net_amount_cents < 0 THEN 1 ELSE 0 END) AS bad_net
+        FROM shop.sale_line;
+
+    -- 6) CUSTOMER: Normalisierte E-Mail-/Namens-Eindeutigkeit, nachgestellte Leerzeichen & Ländercodes
+    -- Ergebnis: 1.000 eindeutige Namen & E-Mails, 0 nachgestellte Leerzeichen, 0 Länder außerhalb AT/CH/DE
+        SELECT
+            COUNT(*) AS zeilen,
+            COUNT(DISTINCT LOWER(LTRIM(RTRIM(email)))) AS eindeutige_emails_norm,
+            COUNT(DISTINCT LOWER(LTRIM(RTRIM(name)))) AS eindeutige_namen_norm,
+            SUM(CASE WHEN DATALENGTH(name) / 2 <> LEN(name) THEN 1 ELSE 0 END) AS name_trailing_space,
+            SUM(CASE WHEN DATALENGTH(email) / 2 <> LEN(email) THEN 1 ELSE 0 END) AS email_trailing_space,
+            SUM(CASE WHEN country_code NOT IN ('AT', 'CH', 'DE') THEN 1 ELSE 0 END) AS unerwartetes_land
+        FROM shop.customer;
+
+    -- 7) VERKAUFSVERTEILUNG JE MITARBEITENDEM: Prüft u. a., ob die Führungskraft (boss_id IS NULL) Bestellungen führt
+    -- Ergebnis: Bestellungen verteilen sich ausschließlich auf die Vertriebs-IDs 2 bis 10 (ID 1 = 0 Bestellungen)
+        SELECT
+            e.employee_id,
+            e.boss_id,
+            COUNT(s.sale_id) AS bestellungen
+        FROM shop.employee AS e
+        LEFT JOIN shop.sale AS s
+            ON e.employee_id = s.employee_id
+        GROUP BY e.employee_id, e.boss_id
+        ORDER BY e.employee_id;
+
+    -- 8) REFERENZWERT GOLD 1: Monatlicher bezahlter Nettoumsatz im Shop (Umrechnung Cent -> EUR über DECIMAL)
+        SELECT
+            FORMAT(s.order_ts, 'yyyy-MM') AS monat,
+            COUNT(DISTINCT s.sale_id) AS bezahlte_bestellungen,
+            CAST(SUM(sl.net_amount_cents) AS DECIMAL(18, 2)) / 100.0 AS netto_eur
+        FROM shop.sale AS s
+        INNER JOIN shop.sale_line AS sl
+            ON s.sale_id = sl.sale_id
+        WHERE LOWER(LTRIM(RTRIM(s.status))) = 'paid'
+        GROUP BY FORMAT(s.order_ts, 'yyyy-MM')
+        ORDER BY monat;
+
+    -- 9) REFERENZBELEG-ABGLEICH: Einzelpositionen der ersten bezahlten Shop-Bestellung nachvollziehen
+        SELECT
+            s.sale_id,
+            s.order_ts,
+            s.status,
+            sl.line_id,
+            sl.product_id,
+            sl.quantity,
+            sl.unit_price_cents,
+            sl.discount_pct,
+            sl.net_amount_cents,
+            CAST(sl.net_amount_cents AS DECIMAL(18, 2)) / 100.0 AS net_amount_eur
+        FROM shop.sale AS s
+        INNER JOIN shop.sale_line AS sl
+            ON s.sale_id = sl.sale_id
+        WHERE s.sale_id = (
+            SELECT MIN(sale_id)
+            FROM shop.sale
+            WHERE LOWER(LTRIM(RTRIM(status))) = 'paid'
+        )
+        ORDER BY sl.line_id;
+
