@@ -27,3 +27,4 @@ Für neue Einträge Datum, Versuch, Ergebnis, Entscheidung und bereinigten Nachw
 
 - [15.12.2026 · Erste Sichtung der Azure-SQL-Quelle](docs/arbeitslog/2026-12-15.md)
 - [17.12.2026 · Shop-Konsistenz und Filialprofil](docs/arbeitslog/2026-12-17.md)
+- [20.12.2026 · Quellenübergreifender Abgleich und Kick-off-Vorbereitung](docs/arbeitslog/2026-12-20.md)
